@@ -6,6 +6,15 @@ on:
   pull_request:
 
 jobs:
+  # No commit names an AI as its co-author; the whole history is read.
+  commits:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 .github/check_coauthors.py
+
   test:
     runs-on: ubuntu-24.04  # 26.04 has no Python 3.9
     strategy:

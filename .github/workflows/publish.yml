@@ -14,6 +14,11 @@ jobs:
       id-token: write   # required for PyPI Trusted Publishing (OIDC)
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: No commit names an AI as its co-author
+        run: python3 .github/check_coauthors.py
 
       - uses: actions/setup-python@v5
         with:
