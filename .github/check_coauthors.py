@@ -3,8 +3,8 @@
 
 Reads every commit a revision holds (default: HEAD) and exits 1 when a message has a
 "Co-Authored-By" line with the name of an AI, naming the commit and the line. A human
-co-author is welcome. The history on main has no such line, so the whole of it is read:
-a commit that comes in with a merge is found as well.
+co-author is welcome (one called Claude writes the initial). The history on main has no
+such line, so the whole of it is read: a commit that comes in with a merge is found too.
 """
 
 import re
@@ -13,7 +13,8 @@ import sys
 
 AI = re.compile(
     r"^[ \t]*co-authored-by[ \t]*:.*\b(?:claude|anthropic|copilot|openai|chatgpt|codex|gemini"
-    r"|cursor[ -]?agent|devin[ -]ai|google-labs-jules|aider|codeium|windsurf)\b.*$",
+    r"|cursor[ -]?agent|devin[ -]ai|google-labs-jules|aider|codeium|windsurf|grok|opencode|cline"
+    r"|junie|qwen|amazon[ -]q|ampcode)\b.*$",
     re.IGNORECASE | re.MULTILINE)
 
 
